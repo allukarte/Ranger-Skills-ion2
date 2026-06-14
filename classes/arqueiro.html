@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arqueiro - Aion 2 Brasil Wiki</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header>
+<h1>Arqueiro</h1>
+<p>Guia completo da classe Arqueiro.</p>
+</header>
+
+<nav>
+<a href="../index.html">Voltar à Wiki</a>
+</nav>
+
+<main>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Segoe+UI:wght@400;600;700&display=swap');
+
+  /* --- CONTAINER GERAL --- */
+  .aion-unified-wrapper {
+    width: 95%; max-width: 1200px; margin: 20px auto; 
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    color: #e2e8f0; 
+    background: #030508; 
+    padding: 30px; 
+    border-radius: 14px; 
+    border: 1px solid rgba(46, 56, 71, 0.5);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    box-sizing: border-box;
+  }
+
+  /* --- BANNERS --- */
+  .section-banner-img {
+    width: 100%; height: auto; display: block; border-radius: 8px;
+    margin: 40px 0 20px 0; 
+    box-shadow: 0 6px 15px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .first-banner { margin-top: 0 !important; }
+
+  /* --- GRID --- */
+  .aion-skill-grid {
+    display: flex; flex-wrap: wrap; gap: 16px; padding: 25px;
+    background: rgba(13, 17, 23, 0.4); 
+    border: 1px solid rgba(46, 56, 71, 0.4); 
+    border-radius: 10px;
+    justify-content: center; margin-bottom: 40px;
+  }
+
+  /* --- ÍCONE --- */
+  .skill-tooltip-wrapper { position: relative; display: inline-block; }
+  
+  .skill-icon-trigger {
+    width: 68px; height: 68px; 
+    background: #0d1117; 
+    border: 2px solid #21262d;
+    border-radius: 8px; 
+    cursor: help; 
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: block; object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 0 10px rgba(0,0,0,0.8);
+  }
+
+  /* Hover Arqueiro (Glow Vermelho Dinâmico) */
+  .hover-archer:hover .skill-icon-trigger { 
+    border-color: #ff3e3e; 
+    box-shadow: 0 0 20px rgba(255, 62, 62, 0.4), inset 0 0 15px rgba(255, 62, 62, 0.2); 
+    transform: scale(1.08) translateY(-3px);
+  }
+
+  /* Hover Stigma (Glow Roxo Dinâmico) */
+  .hover-stigma:hover .skill-icon-trigger { 
+    border-color: #bd00ff; 
+    box-shadow: 0 0 20px rgba(189, 0, 255, 0.4), inset 0 0 15px rgba(189, 0, 255, 0.2); 
+    transform: scale(1.08) translateY(-3px);
+  }
+
+  /* --- BALÃO (TOOLTIP PREMIUM GLASSMORPHISM) --- */
+  .skill-balloon {
+    visibility: hidden; opacity: 0; 
+    width: 320px; 
+    background: rgba(10, 14, 20, 0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #f8fafc; 
+    border-radius: 10px; 
+    border: 1px solid rgba(46, 56, 71, 0.8); 
+    padding: 20px;
+    position: absolute; z-index: 9999; 
+    bottom: 140%; left: 50%;
+    transform: translateX(-50%) translateY(20px); 
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.8), inset 0 0 15px rgba(255,255,255,0.02); 
+    pointer-events: none;
+  }
+  
+  /* Bordas laterais indicando a classe/tipo */
+  .balloon-archer { border-left: 4px solid #ff3e3e; }
+  .balloon-stigma { border-left: 4px solid #bd00ff; }
+
+  /* Setinha do tooltip */
+  .skill-balloon::after {
+    content: ""; position: absolute; top: 100%; left: 50%; margin-left: -8px;
+    border-width: 8px; border-style: solid; 
+    border-color: rgba(10, 14, 20, 0.95) transparent transparent transparent;
+  }
+
+  .skill-tooltip-wrapper:hover .skill-balloon { 
+    visibility: visible; opacity: 1; 
+    transform: translateX(-50%) translateY(0); 
+  }
+
+  /* --- CONTEÚDO DO BALÃO --- */
+  .balloon-name { 
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700; text-transform: uppercase; font-size: 16px; 
+    display: block; margin-bottom: 10px; 
+    border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  
+  .name-archer { color: #ff3e3e; text-shadow: 0 0 8px rgba(255, 62, 62, 0.4); }
+  .name-stigma { color: #d8b4fe; text-shadow: 0 0 8px rgba(189, 0, 255, 0.4); }
+  
+  .balloon-tags { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .b-tag { 
+    font-size: 10px; padding: 3px 8px; border-radius: 4px; 
+    font-weight: 700; text-transform: uppercase; color: #fff; 
+    background: #334155; letter-spacing: 0.5px; box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  }
+  
+  .balloon-desc { font-size: 13px; color: #cbd5e1; line-height: 1.6; }
+  .balloon-desc b { color: #ff6b6b; font-weight: 600; } /* Tom avermelhado suave para destaques */
+
+  /* --- ESPECIALIDADES E CORES (FORMATO WIKI) --- */
+  .balloon-attributes {
+    margin-top: 15px; padding-top: 12px; 
+    border-top: 1px dashed rgba(255,255,255,0.15);
+    font-size: 12px; color: #94a3b8;
+  }
+  
+  .spec-title { 
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700; color: #e2e8f0; font-size: 13px; 
+    margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1.5px; 
+  }
+  
+  /* Layout de badge para os níveis */
+  .attr-item { 
+    display: flex; align-items: flex-start; gap: 8px;
+    margin-bottom: 6px; line-height: 1.4;
+    background: rgba(255,255,255,0.02);
+    padding: 4px 6px; border-radius: 4px;
+  }
+  
+  .attr-item b {
+    display: inline-block; min-width: 45px;
+    font-family: monospace; font-size: 11px;
+    background: rgba(0,0,0,0.3); padding: 2px 4px; border-radius: 3px;
+    text-align: center;
+  }
+  
+  /* Cores dos Leveis Neon */
+  .lvl-8, .lvl-5 { color: #38bdf8; border-bottom: 1px solid rgba(56, 189, 248, 0.3); }   /* Azul Claro */
+  .lvl-12, .lvl-10 { color: #4ade80; border-bottom: 1px solid rgba(74, 222, 128, 0.3); } /* Verde */
+  .lvl-16, .lvl-15 { color: #fbbf24; border-bottom: 1px solid rgba(251, 191, 36, 0.3); } /* Laranja/Ouro */
+  .lvl-20 { color: #f87171; border-bottom: 1px solid rgba(248, 113, 113, 0.3); }         /* Vermelho */
+
+  @media (max-width: 768px) {
+    .aion-unified-wrapper { padding: 15px; }
+    .skill-icon-trigger { width: 55px; height: 55px; }
+    .skill-balloon { width: 260px; }
+  }
+</style>
+
+<div class="aion-unified-wrapper">
+
+  <img src="https://i.postimg.cc/SxCSNRCy/ativas.png" class="section-banner-img first-banner" alt="Habilidades Ativas Arqueiro">
+
+  <div class="aion-skill-grid">
+    
+    <div class="skill-tooltip-wrapper hover-archer">
+      <img src="https://i.postimg.cc/c1nBK4zR/at_01.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-archer">
+        <span class="balloon-name name-archer">Snipe - Rapid Fire - Spiral Arrow</span>
+        <div class="balloon-tags">
+          <span class="b-tag" style="background:#1f6feb">Móvel</span>
+        </div>
+        <div class="balloon-desc">Causa X de dano a um alvo dentro de 20m e restaura 120 de MP. <b>Pode ser usada em movimento.</b></div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Restaura +20% de MP</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Absorve 7% de dano e converte em HP</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> +50% de chance de Multi-Hit</div>
+          <div class="attr-item"><b class="lvl-12">Lvl 12:</b> Diminui 1s o Cooldown da Habilidade "Deadhoot"</div>
+          <div class="attr-item"><b class="lvl-16">Lvl 16:</b> Adiciona "Tempest Arrow" na Habilidade nº 4</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-archer">
+      <img src="https://i.postimg.cc/c1nBK4z7/at_02.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-archer">
+        <span class="balloon-name name-archer">Tempest Shot</span>
+        <div class="balloon-tags">
+          <span class="b-tag" style="background:#d29922; color:#000">Barra de Atordoamento</span>
+          <span class="b-tag" style="background:#1f6feb">Móvel</span>
+        </div>
+        <div class="balloon-desc">Seleciona um alvo dentro de 20m e cause 104 de dano a até 4 inimigos dentro de 4m do alvo. Causa 1 de Dano <b>na Barra de Groggy (Atordoamento).</b></div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Diminui em -20% de Custo de MP</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> +10% de Crítico de Habilidade</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Até +12% de dano quando houver menos alvos atingidos</div>
+          <div class="attr-item"><b class="lvl-12">Lvl 12:</b> 10% de chance de causar Repulsão ao Acertar</div>
+          <div class="attr-item"><b class="lvl-16">Lvl 16:</b> +20 % de Velocidade de Habilidade</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-archer">
+      <img src="https://i.postimg.cc/sfh4BDLm/at_03.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-archer">
+        <span class="balloon-name name-archer">Snare Shot</span>
+        <div class="balloon-tags">
+          <span class="b-tag" style="background:#d29922; color:#000">Barra de Atordoamento</span>
+        </div>
+        <div class="balloon-desc">Selecione um alvo dentro de 20m e cause 50% de dano a até 4 inimigos dentro de 4m do alvo e aplique Lentidão que <b>Reduz a Velocidade</b> de Movimento em 40% por 10s. Causa 10 de <b>Dano na Barra de Groggy (Atordoamento).</b></div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> +20% de redução de Velocidade de Movimento da Habilidade "Snare Shot"</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> +20% de Velocidade de Habilidade</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Altera "Snare Shot" para uma Habilidade em Movimento</div>
+          <div class="attr-item"><b class="lvl-12">Lvl 12:</b> Adiciona Habilidade em combo "Shackling Arrow"</div>
+          <div class="attr-item"><b class="lvl-16">Lvl 16:</b> Aumenta em +2s de duração de Lentidão e Aprisionamento</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-archer">
+      <img src="https://i.postimg.cc/QNTJBxzJ/at_04.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-archer">
+        <span class="balloon-name name-archer">Marking Shot</span>
+        <div class="balloon-tags">
+          <span class="b-tag" style="background:#d29922; color:#000">Barra de Groggy</span>
+        </div>
+        <div class="balloon-desc"> Causa 106-106 de dano a um alvo em uma distância de 20m e se move na direção inserida. O alvo é marcado por 5s, o que reduz a <b>Resistência a Hit Crítico em 200% </b>. Dano de 7 na Barra de Groggy (Atordoamento).</div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> -15% de Defesa ao ser atingido</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> 75% de chance de causar Repulsão ao acertar alvo </div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Aumenta em 2s a duração da marca </div>
+          <div class="attr-item"><b class="lvl-12">Lvl 12:</b> +1 Conjuração Consecutiva</div>
+          <div class="attr-item"><b class="lvl-16">Lvl 16:</b> Causa 300 de dano de MP ao acertar alvo</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-archer">
+      <img src="https://i.postimg.cc/J4CcjCwc/at_05.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-archer">
+        <span class="balloon-name name-archer">Drill Dart</span>
+        <div class="balloon-tags">
+          <span class="b-tag" style="background:#d29922; color:#000">Barra de Groggy</span>
+        </div>
+        <div class="balloon-desc">Seleciona um alvo a até 20m de distância e causa 78-78 de dano a até 4m do alvo, além de restaurar 100 MP em caso de Hit Crítico. Inflige <b>Sangramento</b> no alvo , causando 7-7 de dano por segundo durante 6s. Dano de 5 na Barra de Groggy (Atordoamento).</div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Absorve 20% de dano como HP</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Duração do sangramento aumenta em +5s</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Altera "Drill Dart" para uma Habilidade em Movimento</div>
+          <div class="attr-item"><b class="lvl-12">Lvl 12:</b> Ignora Bloqueio e Evasão e acerta como Hit-Múltiplo</div>
+          <div class="attr-item"><b class="lvl-16">Lvl 16:</b> 50% de chance de zerar o tempo de recarga em um Hit Crítico com "Drill Dart"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-archer">
+      <img src="https://i.postimg.cc/gkbq3b9D/at_06.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-archer">
+        <span class="balloon-name name-archer">Arrow Schattershot</span>
+        <div class="balloon-tags">
+          <span class="b-tag" style="background:#8957e5">Burst</span>
+        </div>
+        <div class="balloon-desc">Causa 384-384 de dano a um <b>Alvo em Groggy (Atordoamento)</b> dentro de um raio de 20m.</div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Absorve 10% do dano como HP</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Restaura 120 de MP ao ser atingido</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Altera "Arrow Scattershot" para uma Habilidade em Movimento</div>
+          <div class="attr-item"><b class="lvl-12">Lvl 12:</b> Garantia de Hit-Múltiplo ao acertar alvo</div>
+          <div class="attr-item"><b class="lvl-16">Lvl 16:</b> -1 segundo de recarga ao acertar alvo</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-archer">
+      <img src="https://i.postimg.cc/sDC95CFm/at_07.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-archer">
+        <span class="balloon-name name-archer">Gale Arrow</span>
+        <div class="balloon-tags">
+          <span class="b-tag" style="background:#d29922; color:#000">Carregamento</span>
+        </div>
+        <div class="balloon-desc">Selecione um alvo a até 20m e cause de 269-431 de dano a até 4 inimigos a até 4m do alvo. Máximo de 3 níveis de carga. Dano de 10 na <b>Barra de Groggy (Atordoamento).</b></div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Até +20% de dano quando mais alvos são atingidos</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> +30 % de Velocidade de Habilidade</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Altera "Gale Arrow" para uma Habilidade em Movimento</div>
+          <div class="attr-item"><b class="lvl-12">Lvl 12:</b> Causa Repulsão ao ser atingido</div>
+          <div class="attr-item"><b class="lvl-16">Lvl 16:</b> Cooldown da Habilidade -10s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-archer">
+      <img src="https://i.postimg.cc/dtcmGcMn/at_08.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-archer">
+        <span class="balloon-name name-archer">Explosion Trap</span>
+        <div class="balloon-tags">
+          <span class="b-tag" style="background:#d29922; color:#000">Stun</span>
+        </div>
+        <div class="balloon-desc">Cria uma armadilha esplosiva no local do conjurador. A armadilha dura 10s e causa 287 de dano , com 40 % de chance de atordoar por 3s até 4 inimigos em um raio de 5m ao piserem nela (<b>100% de chance de atordoar NPCs</b>). Causa 10 de dano na <b>Barra de Groggy (Atordoamento).</b></div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Puxa os inimigos na explosão</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> +1s na duração do atordoamento</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Aplica dano atrasado na explosão</div>
+          <div class="attr-item"><b class="lvl-12">Lvl 12:</b> +20 % de chance de atordoamento</div>
+          <div class="attr-item"><b class="lvl-16">Lvl 16:</b> +1 Conjuração consecutiva</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-archer">
+      <img src="https://i.postimg.cc/jdYQyYV9/at_09.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-archer">
+        <span class="balloon-name name-archer">Burst Arrow</span>
+        <div class="balloon-tags">
+          <span class="b-tag" style="background:#d29922; color:#000">Barra de Groggy</span>
+        </div>
+        <div class="balloon-desc">Selecione um alvo com <b>Lentidão ou Aprisionamento</b> a até 20m de distância e cause 340 de dano a até 4 inimigos a até 4m do alvo. Dano de 15 na <b>Barra de Groggy (Atordoamento).</b> .</div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Absorve 20% de dano como HP</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> +50% de chance de Hit-Múltiplo ao atingir um alvo</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Altera "Burst Arrow" para uma Habilidade em Movimento</div>
+          <div class="attr-item"><b class="lvl-12">Lvl 12:</b> Dano contínuo (DoT) por 5s</div>
+          <div class="attr-item"><b class="lvl-16">Lvl 16:</b> 25% de chance de resetar p Cooldown ao atingir com "Burst Arrow"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-archer">
+      <img src="https://i.postimg.cc/ncfYqfbf/at_10.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-archer">
+        <span class="balloon-name name-archer">Suppressing Arrow</span>
+        <div class="balloon-tags">
+          <span class="b-tag" style="background:#d29922; color:#000">Stun</span>
+        </div>
+        <div class="balloon-desc">Causa 333 de dano a um alvo marcado em um raio de 20m, com 40% de chance de infligir <b>Groggy (Atordoamento)</b> por 3s. 100% contra NPCs. Dano de 10 na <b>Barra de Groggy (Atordoamento).</b> </div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> +50% de chance de Hit-Múltiplo ao atingir um alvo</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> +1s na duração do atordoamento</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> +20% de Velocidade de Habilidade</div>
+          <div class="attr-item"><b class="lvl-12">Lvl 12:</b> +20% de chance de atordoamento</div>
+          <div class="attr-item"><b class="lvl-16">Lvl 16:</b> 25% de chance de resetar o Cooldown ao atingir com "Burst Arrow"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-archer">
+      <img src="https://i.postimg.cc/tCGtFGQj/at_11.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-archer">
+        <span class="balloon-name name-archer">Deadshot</span>
+        <div class="balloon-tags">
+          <span class="b-tag" style="background:#d29922; color:#000">Carregamento</span>
+        </div>
+        <div class="balloon-desc">Causa de 509 a 815 de dano a um alvo em um raio de 20m. Aumenta o dano em <b>25% contra alvos marcados</b> Máximo de 3 níveis de carga. Dano de 10 na <b>Barra de Groggy (Atordoamento).</b></div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> +50% de chance de Hit-Múltiplo ao atingir um alvo</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> +30% de Velocidade de Habilidade</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Altera "Deadshot" para uma Habilidade em Movimento</div>
+          <div class="attr-item"><b class="lvl-12">Lvl 12:</b> Ignora Bloqueio e Evasão e acerta como Hit-Múltiplo quando está totalmente carregada</div>
+          <div class="attr-item"><b class="lvl-16">Lvl 16:</b> 75% de chance de atordoar por 3s quando está totalmente carregada</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-archer">
+      <img src="https://i.postimg.cc/XvkKqSCt/ICON_CO_SKILL_002.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-archer">
+        <span class="balloon-name name-archer">Defiance (Desafio)</span>
+        <div class="balloon-tags">
+          <span class="b-tag" style="background:#1f6feb">Tenacidade</span>
+        </div>
+        <div class="balloon-desc">Remove atordoamento, queda e arremesso ao ar do conjurador e concede Tenacidade por 5s. <b>Tenacidade:</b> 100% de resistência ao atordoamento, queda e arremesso ao ar.</div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> +20% de Tolerância a Dano durante a duração da Tenacidade</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> 10% de Reflexão de Dano pela duração da Tenacidade</div>
+          <div class="attr-item"><b class="lvl-8">Lvl 8:</b> Restaura 20% de HP ao conjurar "Defiance"</div>
+          <div class="attr-item"><b class="lvl-12">Lvl 12:</b> +2s Duração da Tenacidade</div>
+          <div class="attr-item"><b class="lvl-16">Lvl 16:</b> 25% de chance de zerar o tempo de Cooldown ao conjurar "Defiance"</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <img src="https://i.postimg.cc/s2J37Ln2/passivas.png" class="section-banner-img" alt="Habilidades Passivas Arqueiro">
+
+  <div class="aion-skill-grid">
+    <div class="skill-tooltip-wrapper hover-archer"><img src="https://i.postimg.cc/kXgvXFWZ/pa_01.png" class="skill-icon-trigger"><div class="skill-balloon balloon-archer"><span class="balloon-name name-archer">Vigilant Eye</span><div class="balloon-tags"><span class="b-tag" style="background:#1f6feb">Atributos</span></div><div class="balloon-desc">Aumenta a Evasão do conjurador em 200, o HP máximo em 6% e restaura imediatamente de 85 a 102 de HP ao realizar uma Evasão com sucesso. <b>Recarga: 5s</b>.</div></div></div>
+    <div class="skill-tooltip-wrapper hover-archer"><img src="https://i.postimg.cc/J4z54cjS/pa_02.png" class="skill-icon-trigger"><div class="skill-balloon balloon-archer"><span class="balloon-name name-archer">Concentrated Fire</span><div class="balloon-tags"><span class="b-tag" style="background:#1f6feb">Dano Extra</span></div><div class="balloon-desc">Possui 50% de chance de causar 39-39 de dano a um alvo que esteja sofrendo Dano Contínuo (DoT). <b>Recarga: 1s</b>.</div></div></div>
+    <div class="skill-tooltip-wrapper hover-archer"><img src="https://i.postimg.cc/kXYFV6yp/pa_03.png" class="skill-icon-trigger"><div class="skill-balloon balloon-archer"><span class="balloon-name name-archer">Wind Vigor</span><div class="balloon-tags"><span class="b-tag" style="background:#1f6feb">Utilidade</span></div><div class="balloon-desc">Aumenta a velocidade de movimento em 10% por 1 segundo ao ser atacado. <b>Recarga: 5 segundos.</b></div></div></div>
+    <div class="skill-tooltip-wrapper hover-archer"><img src="https://i.postimg.cc/3NJmNY02/pa_04.png" class="skill-icon-trigger"><div class="skill-balloon balloon-archer"><span class="balloon-name name-archer">Focused Eye</span><div class="balloon-tags"><span class="b-tag" style="background:#1f6feb">Atributos</span></div><div class="balloon-desc">Aumenta a Precisão do conjurador em 100 e o Ataque em <b>1.5%.</b></div></div></div>
+    <div class="skill-tooltip-wrapper hover-archer"><img src="https://i.postimg.cc/Y0ngmZQg/pa_05.png" class="skill-icon-trigger"><div class="skill-balloon balloon-archer"><span class="balloon-name name-archer">Hunter's Resolve</span><div class="balloon-tags"><span class="b-tag" style="background:#1f6feb">Crítico</span></div><div class="balloon-desc">Aumenta o bônus de dano crítico do conjurador em <b>6%.</b></div></div></div>
+    <div class="skill-tooltip-wrapper hover-archer"><img src="https://i.postimg.cc/vTq96k5X/pa_06.png" class="skill-icon-trigger"><div class="skill-balloon balloon-archer"><span class="balloon-name name-archer">Unyielding Resolve</span><div class="balloon-tags"><span class="b-tag" style="background:#1f6feb">Defesa</span></div><div class="balloon-desc">Aumenta a resistência do conjurador a efeitos negativos do tipo Aflição em <b>13%.</b></div></div></div>
+    <div class="skill-tooltip-wrapper hover-archer"><img src="https://i.postimg.cc/WpX0KFxD/pa_07.png" class="skill-icon-trigger"><div class="skill-balloon balloon-archer"><span class="balloon-name name-archer">Rooting Eye</span><div class="balloon-tags"><span class="b-tag" style="background:#1f6feb">Dano Extra</span></div><div class="balloon-desc">Possui 50% de chance de causar 143-143 de dano ao acertar um ataque em um alvo afetado por Lentidão ou Aprisionamento. <b>Recarga: 1s.</b></div></div></div>
+    <div class="skill-tooltip-wrapper hover-archer"><img src="https://i.postimg.cc/15XDZRZY/pa_08.png" class="skill-icon-trigger"><div class="skill-balloon balloon-archer"><span class="balloon-name name-archer">Melee Fire</span><div class="balloon-tags"><span class="b-tag" style="background:#1f6feb">Efeito</span></div><div class="balloon-desc">Tem 5% de chance de infligir Repulsão ao acertar um ataque em um alvo a até 5m de distância. Tem 25% de chance de causar 135 de dano extra ao acertar um ataque em um alvo a mais de 5m de distância. <b>Recarga: 1s.</b></div></div></div>
+    <div class="skill-tooltip-wrapper hover-archer"><img src="https://i.postimg.cc/Jh3VPqyX/ICON_AS_SKILL_Passive_009.png" class="skill-icon-trigger"><div class="skill-balloon balloon-archer"><span class="balloon-name name-archer">Revitalization Contract</span><div class="balloon-tags"><span class="b-tag" style="background:#1f6feb">Sobrevivência</span></div><div class="balloon-desc">Aumenta a resistência a efeitos negativos do conjurador em<b> 16,5%</b> e restaura imediatamente de 1277 a 1532 HP quando o HP do conjurador estiver em 10% ou menos. <b>Recarga: 120s.</b></div></div></div>
+    <div class="skill-tooltip-wrapper hover-archer"><img src="https://i.postimg.cc/rFs5Lykk/pa_10.png" class="skill-icon-trigger"><div class="skill-balloon balloon-archer"><span class="balloon-name name-archer">Hunter's Soul</span><div class="balloon-tags"><span class="b-tag" style="background:#1f6feb">Crítico</span></div><div class="balloon-desc">Possui 50% de chance de causar 265-265 de dano em um <b>Acerto Crítico.</b> Recarga 1s.</div></div></div>
+  </div>
+
+  <img src="https://i.postimg.cc/br4Pqfvy/stigma.png" class="section-banner-img" alt="Habilidades Stigma Arqueiro">
+
+  <div class="aion-skill-grid">
+    
+    <div class="skill-tooltip-wrapper hover-stigma">
+      <img src="https://i.postimg.cc/SxTSbqkT/st_01.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-stigma">
+        <span class="balloon-name name-stigma">Arrow Storm</span>
+        <div class="balloon-tags">
+          <span class="b-tag" style="background:#d29922; color:#000">Barra de Groggy</span>
+        </div>
+        <div class="balloon-desc">Selecione um alvo a até 20m de distância e cause 1184-1184 de dano a até 4 inimigos a até 4m do alvo, com 50% de chance de infligir Atordoamento por 3s. 100% de chance de atordoar alvos NPC. <b>50 de dano na barra de Atordoamento.</b></div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-5">Lvl 5:</b> Até +20% de dano quando mais alvos são atingidos.</div>
+          <div class="attr-item"><b class="lvl-10">Lvl 10:</b> Diminuiu a velocidade do alvo por 10 segundos ao ser atingido.</div>
+          <div class="attr-item"><b class="lvl-15">Lvl 15:</b> +1s Duração do atordoamento</div>
+          <div class="attr-item"><b class="lvl-20">Lvl 20:</b> +25% de chance de atordoamento</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-stigma">
+      <img src="https://i.postimg.cc/y8Q1CBsf/st_02.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-stigma">
+        <span class="balloon-name name-stigma">Vaizel's Authority</span>
+        <div class="balloon-tags"><span class="b-tag" style="background:#1f6feb">Buff</span></div>
+        <div class="balloon-desc">Aumenta o Ataque do conjurador em <b>20%</b> por 10 segundos .</div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-5">Lvl 5:</b> -50% de inimizade durante a duração.</div>
+          <div class="attr-item"><b class="lvl-10">Lvl 10:</b> Efeito x1.5 habilidade passiva "Concentrated Fire" durante a duração</div>
+          <div class="attr-item"><b class="lvl-15">Lvl 15:</b> Efeito da habilidade passiva "Hunter's Soul" x1,5 durante a duração</div>
+          <div class="attr-item"><b class="lvl-20">Lvl 20:</b> Aumento de 10% no ataque</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-stigma">
+      <img src="https://i.postimg.cc/VkGfP1mT/st_03.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-stigma">
+        <span class="balloon-name name-stigma">Bow of Blessing</span>
+        <div class="balloon-tags"><span class="b-tag" style="background:#1f6feb">Buff Grupo</span></div>
+        <div class="balloon-desc">Aumenta a chance de Hit Crítico em 200 % para o conjurador e membros do grupo em um raio de 40m por 10s.</div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-5">Lvl 5:</b> +50% de chance de Hit-Múltiplo durante a duração.</div>
+          <div class="attr-item"><b class="lvl-10">Lvl 10:</b> +100 de precisão durante a duração</div>
+          <div class="attr-item"><b class="lvl-15">Lvl 15:</b> +20 de aumento de dano crítico durante a duração.</div>
+          <div class="attr-item"><b class="lvl-20">Lvl 20:</b> -5s de tempo de Cooldown para todas as habilidades ao derrotar um inimigo durante a duração do efeito.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-stigma">
+      <img src="https://i.postimg.cc/Jz6rCmMv/st_04.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-stigma">
+        <span class="balloon-name name-stigma">Ambush Kick</span>
+        <div class="balloon-tags"><span class="b-tag" style="background:#1f6feb">Mobilidade</span></div>
+        <div class="balloon-desc">Move-se para trás do alvo a até 5m para causar 857-857 de dano e infligir <b>Repulsão.</b> O conjurador recua</div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-5">Lvl 5:</b> Alcance de +5m</div>
+          <div class="attr-item"><b class="lvl-10">Lvl 10:</b> Ao ser atingido, concede um escudo protetor equivalente a 10% do Max HP por 5 segundos</div>
+          <div class="attr-item"><b class="lvl-15">Lvl 15:</b> 50% de chance de aplicar Atordoamento por 3s ao acertar o alvo</div>
+          <div class="attr-item"><b class="lvl-20">Lvl 20:</b> +50% de chance de atordoamento</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-stigma">
+      <img src="https://i.postimg.cc/3xS8Q7YP/st_05.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-stigma">
+        <span class="balloon-name name-stigma">Einsnaring Trap</span>
+        <div class="balloon-tags"><span class="b-tag" style="background:#d29922; color:#000">Controle</span></div>
+        <div class="balloon-desc">Cria uma armadilha explosiva no local do conjurador. A armadilha dura 30 segundos, causa 1015 de dano e aplica o efeito Arremesso ao Ar por 3 segundos em até 4 inimigos em um raio de 5 metros. Causa 20 de dano na <b>barra de Groggy (Atordoamento).</b></div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-5">Lvl 5:</b> Até +20% de dano quando mais alvos são atingidos.</div>
+          <div class="attr-item"><b class="lvl-10">Lvl 10:</b> Quebra escudos ao atingir alvo</div>
+          <div class="attr-item"><b class="lvl-15">Lvl 15:</b> +1s de duração de Lançamento ao ar</div>
+          <div class="attr-item"><b class="lvl-20">Lvl 20:</b> Cooldown da habilidade -30s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-stigma">
+      <img src="https://i.postimg.cc/bwCyf8qf/st_06.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-stigma">
+        <span class="balloon-name name-stigma">Sleep Arrow</span>
+        <div class="balloon-tags"><span class="b-tag" style="background:#d29922; color:#000">Sono</span></div>
+        <div class="balloon-desc">Aplica Sono em um alvo a até 20m por 10s e reduz sua Defesa em 30%. O Sono é removido ao ser atacado.</div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-5">Lvl 5:</b> Contagem de Hit para remover o aumento de sono</div>
+          <div class="attr-item"><b class="lvl-10">Lvl 10:</b> -200 Bloqueio, Evasão por 10s quando a duração do Sono terminar</div>
+          <div class="attr-item"><b class="lvl-15">Lvl 15:</b> -20% de Resistência a impactos ao término do período de sono.</div>
+          <div class="attr-item"><b class="lvl-20">Lvl 20:</b> Aplica debuff ao remover naturalmente o efeito de Sono.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-stigma">
+      <img src="https://i.postimg.cc/qvbJH0pd/st_07.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-stigma">
+        <span class="balloon-name name-stigma">Stealth</span>
+        <div class="balloon-tags"><span class="b-tag" style="background:#1f6feb">Móvel</span></div>
+        <div class="balloon-desc">Entre em modo <b>Furtivo</b> por 10 segundos. Pode ser usado fora de combate e é cancelado ao entrar em combate após usar o modo furtivo.</div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-5">Lvl 5:</b> Hit Crítico no ataque durante o modo furtivo.</div>
+          <div class="attr-item"><b class="lvl-10">Lvl 10:</b> +20% de Velocidade de Movimento durante a duração da habilidade.</div>
+          <div class="attr-item"><b class="lvl-15">Lvl 15:</b> Disponível em estado de combate</div>
+          <div class="attr-item"><b class="lvl-20">Lvl 20:</b> +10s de Duração do modo furtivo</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-stigma">
+      <img src="https://i.postimg.cc/t4SqGy9Q/st_08.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-stigma">
+        <span class="balloon-name name-stigma">Sealing Arrow</span>
+        <div class="balloon-tags"><span class="b-tag" style="background:#d29922; color:#000">Selar</span></div>
+        <div class="balloon-desc">Causa 1043 de dano a um alvo em um raio de 20m com 75% de chance de aplicar <b>Selo por 5s</b>. 100% de chance de aplicar Selo em alvos NPC. Dano de 20 na <b>barra de Groggy (Atordoamento).</b></div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-5">Lvl 5:</b> 50% de chance de aplicar Aprisionamento por 5s ao acertar.</div>
+          <div class="attr-item"><b class="lvl-10">Lvl 10:</b> -1000 de Max Stamina por 5s ao atingir alvo</div>
+          <div class="attr-item"><b class="lvl-15">Lvl 15:</b> +2s de duração do Selo</div>
+          <div class="attr-item"><b class="lvl-20">Lvl 20:</b> +25% de chance de aplicar Selo</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-stigma">
+      <img src="https://i.postimg.cc/htyDRgc2/Mother_Nature.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-stigma">
+        <span class="balloon-name name-stigma">Mother Nature's Breath</span>
+        <div class="balloon-tags"><span class="b-tag" style="background:#1f6feb">Refletir</span></div>
+        <div class="balloon-desc">Reflete 10% de todo o dano mágico recebido dos inimigos por 10 segundos. <b>Usável em movimento.</b></div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-5">Lvl 5:</b> +30% de resistência mental</div>
+          <div class="attr-item"><b class="lvl-10">Lvl 10:</b> Remove o status de dano contínuo (DoT)</div>
+          <div class="attr-item"><b class="lvl-15">Lvl 15:</b> Adiciona efeito de Imunidade a Dano contínuo (DoT)</div>
+          <div class="attr-item"><b class="lvl-20">Lvl 20:</b> Reflexão de dano mágico adicional de +10%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-stigma">
+      <img src="https://i.postimg.cc/MGnWW4p3/st_09.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-stigma">
+        <span class="balloon-name name-stigma">Griffon Arrow</span>
+        <div class="balloon-tags">
+          <span class="b-tag" style="background:#d29922; color:#000">Groggy</span>
+        </div>
+        <div class="balloon-desc">Causa 964-964 de dano a até 4 inimigos na linha de voo do Grifo. Os inimigos recebem 48-48 de <b>Dano de Fogo Contínuo</b> a cada 1 segundo por 10 segundos. Causa 20 de dano na <b>barra de Groggy (Atordoamento).</b></div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-5">Lvl 5:</b> Altera "Griffon Arrow" para uma Habilidade em Movimento</div>
+          <div class="attr-item"><b class="lvl-10">Lvl 10:</b> +5s de dano contínuo (DoT)</div>
+          <div class="attr-item"><b class="lvl-15">Lvl 15:</b> 75% de chance de empurrar o alvo.</div>
+          <div class="attr-item"><b class="lvl-20">Lvl 20:</b> -50% nos intervalos de dano contínuo (DoT)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-stigma">
+      <img src="https://i.postimg.cc/251zzJSP/st_10.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-stigma">
+        <span class="balloon-name name-stigma">Explosive Arrow</span>
+        <div class="balloon-tags">
+          <span class="b-tag" style="background:#1f6feb">Móvel</span>
+        </div>
+        <div class="balloon-desc">Selecione um alvo a até 20m e cause 1240 de dano a até 4 inimigos a até 4m de distância. Aumenta o dano em 20% contra alvos com status do tipo Impacto. Dano de 20 na <b>barra de Groggy (Atordoamento).</b></div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-5">Lvl 5:</b> -15s de Cooldown</div>
+          <div class="attr-item"><b class="lvl-10">Lvl 10:</b> +10% de dano adicional ao alvo de status do tipo Impacto</div>
+          <div class="attr-item"><b class="lvl-15">Lvl 15:</b> Hit Crítico ao atingir alvo</div>
+          <div class="attr-item"><b class="lvl-20">Lvl 20:</b> +20% de dano adicional ao alvo de status do tipo Impacto</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tooltip-wrapper hover-stigma">
+      <img src="https://i.postimg.cc/bNvm5R5x/ICON_CO_SKILL_003.png" class="skill-icon-trigger">
+      <div class="skill-balloon balloon-stigma">
+        <span class="balloon-name name-stigma">Assault Smite</span>
+        <div class="balloon-tags">
+          <span class="b-tag" style="background:#1f6feb">Efeito</span>
+        </div>
+        <div class="balloon-desc">Selecione um alvo a até 20m de distância e cause 902 de dano com 30% de chance de atordoar até 4 inimigos em um raio de 4m por 3s. 100% de chance de atordoar alvos NPC. <b>Aumenta a Defesa em até 20%</b> proporcional ao número de alvos atingidos.</div>
+        <div class="balloon-attributes">
+          <div class="spec-title">Especialidades (Specialty)</div>
+          <div class="attr-item"><b class="lvl-5">Lvl 5:</b> +20% de Ataque por 5s ao acertar alvo</div>
+          <div class="attr-item"><b class="lvl-10">Lvl 10:</b> Causa 500 de dano MP ao acertar alvo</div>
+          <div class="attr-item"><b class="lvl-15">Lvl 15:</b> +10m de alcance</div>
+          <div class="attr-item"><b class="lvl-20">Lvl 20:</b> +20% de chance de atordoamento</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</main>
+
+<footer>
+<p>Aion 2 Brasil Wiki</p>
+</footer>
+</body>
+</html>
